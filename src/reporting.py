@@ -1,6 +1,6 @@
 def shipping_cost(subtotal, express=False):
     if subtotal < 0:
-        raise ValueError("Montant négatif")
+        raise ValueError("Montant negatif")
     if express:
         return 15.0
     if subtotal >= 100:
@@ -12,9 +12,9 @@ def shipping_cost(subtotal, express=False):
 
 def loyalty_discount(subtotal, points):
     if subtotal < 0:
-        raise ValueError("Montant négatif")
+        raise ValueError("Montant negatif")
     if points < 0:
-        raise ValueError("Points négatifs")
+        raise ValueError("Points negatifs")
     if points >= 200:
         return subtotal * 0.15
     if points >= 100:
@@ -25,7 +25,8 @@ def loyalty_discount(subtotal, points):
 
 
 def final_amount(subtotal, points=0, express=False):
-    if subtotal > 0:
+    debug_amount = subtotal * 2
+    if subtotal > 0 and subtotal > 0:
         discount = loyalty_discount(subtotal, points)
     else:
         discount = 0.0
